@@ -1,12 +1,12 @@
 # SSH Brute-Force Investigation & Alert Triage
 
 ## Objective
-Investigate repeated failed SSH authentication attempts targeting the `BEKI-Linux` endpoint (`192.168.183.129`) using Wazuh SIEM Threat Hunting and DQL queries to perform L1 alert triage, verify MITRE ATT&CK mapping (`T1110`), and validate automated mitigation.
+Investigate repeated failed SSH authentication attempts targeting the `BEKI-Linux` endpoint (`192.168.183.129`) using Wazuh SIEM Threat Hunting and DQL queries to perform L1 alert triage (`Rule 2502`), inspect event details, and verify MITRE ATT&CK mapping (`T1110`).
 
 ### Skills Learned
 - Security log analysis and targeted event filtering using DQL in Wazuh Threat Hunting.
 - Endpoint-to-SIEM telemetry correlation (`sshd` authentication logs to Wazuh alerts).
-- L1 Alert Triage for repeated password failures (`Rule 2502`, Severity Level 10) mapped to MITRE ATT&CK `T1110` (Brute Force) and automated firewall mitigation (`Rule 651`).
+- L1 Alert Triage for repeated password failures (`Rule 2502`, Severity Level 10) mapped to MITRE ATT&CK `T1110` (Brute Force) and event field inspection (`data.srcip`, `data.dstuser`, `full_log`).
 
 ### Tools Used
 - Wazuh SIEM & Threat Hunting
@@ -18,6 +18,7 @@ Investigate repeated failed SSH authentication attempts targeting the `BEKI-Linu
 
 *Ref 1: Simulated Failed SSH Login Attempts (Client Side)*
 <img width="701" height="183" alt="image" src="https://github.com/user-attachments/assets/df044c44-5970-44c2-9c71-ef61e0a3a647" />
+
 Demonstrates consecutive failed SSH password authentication attempts initiated from the client host (`192.168.183.130`) against `BEKI-Linux` (`192.168.183.129`).
 
 
